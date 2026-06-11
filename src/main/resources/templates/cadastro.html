@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Cadastro</title>
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Cadastro</h1>
+
+    <h2>Sistema de Clientes</h2>
+
+    <form th:action="@{/salvar}" th:object="${cliente}" method="post">
+
+        <input type="text" th:field="*{nome}" placeholder="Nome" required>
+        <br><br>
+
+        <input type="text" th:field="*{cpf}" placeholder="CPF" required>
+        <br><br>
+
+        <input type="text" th:field="*{telefone}" placeholder="Telefone" required>
+        <br><br>
+
+        <input type="email" th:field="*{email}" placeholder="Email" required>
+        <br><br>
+
+        <button type="submit">Salvar</button>
+
+    </form>
+
+    <br>
+
+    <a th:href="@{/}">
+        <button type="button">Voltar</button>
+    </a>
+
+</div>
+
+</body>
+</html>
